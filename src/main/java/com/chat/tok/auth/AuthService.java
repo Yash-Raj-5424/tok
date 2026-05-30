@@ -39,6 +39,6 @@ public class AuthService {
             throw new RuntimeException("Invalid password");
         }
 
-        return "Login successful";
+        return user.getId().toString();
     }
 }
