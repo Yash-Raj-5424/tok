@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: tok
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tokdb
+    username: postgres
+    password: mishGill
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+jwt:
+  secret: my-long-secret-key-at-least-32-characters-in-length
+  expiration: 86400000
+

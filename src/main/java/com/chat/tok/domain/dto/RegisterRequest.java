@@ -1,0 +1,7 @@
+package com.chat.tok.domain.dto;
+
+public record RegisterRequest (
+    String username,
+    String password,
+    String email
+){}
