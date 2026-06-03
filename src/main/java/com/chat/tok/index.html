@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+</head>
+<body>
+
+<button onclick="connect()">Connect</button>
+<button onclick="send()">Send</button>
+
+<script>
+
+    let stompClient;
+
+    function connect() {
+
+        const socket = new SockJS('http://localhost:8080/ws');
+
+        stompClient = Stomp.over(socket);
+
+        stompClient.connect({}, function() {
+
+            console.log("CONNECTED");
+
+            stompClient.subscribe('/topic/messages', function(msg) {
+
+                console.log("MESSAGE:", msg.body);
+
+            });
+        });
+    }
+
+    function send() {
+
+        stompClient.send(
+            '/app/chat',
+            {},
+            JSON.stringify({
+            senderId: "d6dbdd91-4d15-406e-a2d5-cd964af363d3",
+            receiverId: "6476ae58-56f4-4592-8763-392ff0f7d9a4",
+            content: "Hello from WebSocket"
+            })
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
