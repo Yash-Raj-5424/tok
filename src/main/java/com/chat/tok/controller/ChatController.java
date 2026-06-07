@@ -7,6 +7,7 @@ import com.chat.tok.service.MessageService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
 
 @Controller
@@ -14,16 +15,27 @@ import org.springframework.stereotype.Controller;
 public class ChatController {
 
     private final MessageService messageService;
+    private final SimpMessagingTemplate messagingTemplate;
 
     @MessageMapping("/chat")
-    @SendTo("/topic/messages")
-    public SendMessageResponse sendMessage(ChatMessage message){
-        return messageService.sendMessage(
+    public void sendMessage(ChatMessage message){
+
+        SendMessageResponse res = messageService.sendMessage(
                 new SendMessageRequest(
                         message.senderId(),
                         message.receiverId(),
                         message.content()
                 )
+        );
+
+        messagingTemplate.convertAndSend(
+                "/topic/messages/" + res.receiverId(),
+                res
+        );
+
+        messagingTemplate.convertAndSend(
+                "/topic/messages/" + res.senderId(),
+                res
         );
     }
 

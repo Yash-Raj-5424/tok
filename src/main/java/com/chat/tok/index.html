@@ -6,27 +6,29 @@
 </head>
 <body>
 
-<button onclick="connect()">Connect</button>
+<button onclick="connect('d6dbdd91-4d15-406e-a2d5-cd964af363d3')">Connect as Jack</button>
+<button onclick="connect('6476ae58-56f4-4592-8763-392ff0f7d9a4')">Connect as Josh</button>
 <button onclick="send()">Send</button>
 
 <script>
 
     let stompClient;
 
-    function connect() {
+    function connect(userId) {
+
+        USER_ID = userId;
 
         const socket = new SockJS('http://localhost:8080/ws');
-
         stompClient = Stomp.over(socket);
 
         stompClient.connect({}, function() {
 
-            console.log("CONNECTED");
+            console.log("CONNECTED User: " , USER_ID);
 
-            stompClient.subscribe('/topic/messages', function(msg) {
-
-                console.log("MESSAGE:", msg.body);
-
+            stompClient.subscribe('/topic/messages/' + USER_ID,
+            function(msg) {
+                const res = JSON.parse(msg.body);
+                console.log(res.content);
             });
         });
     }
@@ -39,7 +41,7 @@
             JSON.stringify({
             senderId: "d6dbdd91-4d15-406e-a2d5-cd964af363d3",
             receiverId: "6476ae58-56f4-4592-8763-392ff0f7d9a4",
-            content: "Hello from WebSocket"
+            content: "Hello Josh"
             })
         );
 
